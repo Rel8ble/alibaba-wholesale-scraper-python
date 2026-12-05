@@ -1,0 +1,13 @@
+{
+  "name": "alibaba-wholesale-scraper-examples",
+  "private": true,
+  "type": "module",
+  "description": "Examples for https://apify.com/rel8ble/alibaba-wholesale-scraper",
+  "scripts": {
+    "start": "node example.js"
+  },
+  "dependencies": {
+    "apify-client": "^2.9.0"
+  },
+  "license": "MIT"
+}
