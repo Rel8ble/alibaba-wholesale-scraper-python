@@ -11,7 +11,7 @@ The actor reads Alibaba's public wholesale pages (`alibaba.com/wholesale/<keywor
 ## Quick start (Python)
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 export APIFY_TOKEN=<YOUR_APIFY_TOKEN>   # Windows: set APIFY_TOKEN=...
 ```
 
@@ -29,7 +29,7 @@ run = client.actor("rel8ble/alibaba-wholesale-scraper").call(run_input={
     "maxDispatchDays": 7,
 })
 
-for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+for p in client.dataset(run.default_dataset_id).iterate_items():
     print(p["priceText"], p["moqText"], p.get("soldCount"), p["supplierName"], p.get("supplierOrderCount"))
 ```
 

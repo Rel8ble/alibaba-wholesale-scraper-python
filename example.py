@@ -22,7 +22,7 @@ run_input = {
 }
 
 run = client.actor("rel8ble/alibaba-wholesale-scraper").call(run_input=run_input)
-products = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+products = list(client.dataset(run.default_dataset_id).iterate_items())
 
 # Proven sellers first: most units sold, then cheapest first order
 products.sort(key=lambda p: (-(p.get("soldCount") or 0), p.get("minOrderValue") or 0))
